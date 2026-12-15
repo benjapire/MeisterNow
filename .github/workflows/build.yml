@@ -24,9 +24,9 @@ jobs:
         run: nuget restore MeisterNOW.sln -PackagesDirectory packages -NonInteractive -Verbosity quiet
 
       # Build Release x64 (matches publish.bat: /t:Rebuild, Configuration=Release, AnyCPU->x64).
-      # MSBuild and the .NET Framework 4.8 targeting pack are preinstalled on windows-latest.
+      # msbuild is NOT on PATH by default on windows-latest; use the VS 2022 MSBuild directly.
       - name: Build (MSBuild)
-        run: msbuild MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m
+        run: "& 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe' MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m"
 
       - name: Confirm EXE exists
         run: |
