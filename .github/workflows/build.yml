@@ -24,9 +24,16 @@ jobs:
         run: nuget restore MeisterNOW.sln -PackagesDirectory packages -NonInteractive -Verbosity quiet
 
       # Build Release x64 (matches publish.bat: /t:Rebuild, Configuration=Release, AnyCPU->x64).
-      # msbuild is NOT on PATH by default on windows-latest; use the VS 2022 MSBuild directly.
+      # msbuild is NOT on PATH by default; find the real MSBuild via vswhere (same tool publish.bat uses).
       - name: Build (MSBuild)
-        run: "& 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe' MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m"
+        shell: pwsh
+        run: |
+          $vswhere = "$env:ProgramFiles(x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+          $msb = & "$vswhere" -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
+          if (-not $msb -or -not (Test-Path $msb)) { Write-Error "MSBuild not found via vswhere"; exit 1 }
+          Write-Host "Using MSBuild: $msb"
+          & $msb "MeisterNOW.sln" /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Confirm EXE exists
         run: |
