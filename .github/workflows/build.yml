@@ -33,12 +33,13 @@ jobs:
         run: msbuild MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU" /v:minimal /m
 
       - name: Confirm EXE exists
+        shell: cmd
         run: |
           if not exist "MeisterNOW\bin\Release\MeisterNOW.exe" (
             echo "::error::MeisterNOW.exe was not produced"
             exit /b 1
           )
-          echo "Built:"
+          echo Built:
           dir "MeisterNOW\bin\Release\MeisterNOW.exe"
 
       - name: Upload MeisterNOW.exe artifact
