@@ -1,0 +1,47 @@
+[
+  {
+    "name": "SetUserFTA",
+    "fileExtension": "exe",
+    "fileName": "SetUserFTA.exe",
+    "archive": "false",
+    "run": "false",
+    "url": "https://YOUR-HOST/silent/SetUserFTA.exe",
+    "version": "1.0.0"
+  },
+  {
+    "name": "Open-Shell",
+    "fileExtension": "zip",
+    "fileName": "StartMenu.exe",
+    "archive": "true",
+    "run": "true",
+    "url": "https://YOUR-HOST/silent/openshell.zip",
+    "version": "1.0.0"
+  },
+  {
+    "name": "SalsaChangeWallpaper",
+    "fileExtension": "exe",
+    "fileName": "SalsaChangeWallpaper.exe",
+    "archive": "false",
+    "run": "false",
+    "url": "https://YOUR-HOST/silent/SalsaChangeWallpaper.exe",
+    "version": "1.0.0"
+  },
+  {
+    "name": "RestartSteam",
+    "fileExtension": "exe",
+    "fileName": "RestartSteam.exe",
+    "archive": "false",
+    "run": "false",
+    "url": "https://YOUR-HOST/silent/RestartSteam.exe",
+    "version": "1.0.0"
+  },
+  {
+    "name": "PowerShell",
+    "fileExtension": "zip",
+    "fileName": "powershell.exe",
+    "archive": "true",
+    "run": "false",
+    "url": "https://YOUR-HOST/silent/powershell.zip",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,56 @@
+# Build MeisterNOW on Windows and upload MeisterNOW.exe
+#
+# Runs on push to main/master and manual trigger (Actions -> "Build MeisterNOW").
+# `windows-latest` includes Visual Studio / MSBuild / .NET Framework 4.8 targets,
+# so nothing extra needs installing.
+name: Build MeisterNOW
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:          # manual "Run workflow" button
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # packages.config project -> restore the 6 NuGet packages into ./packages.
+      # Required: the csproj's EnsureNuGetPackageBuildImports fails the build if
+      # .\packages\Fody.6.9.3\... and .\packages\Costura.Fody.6.2.0\... are absent.
+      - name: Restore NuGet packages
+        run: nuget restore MeisterNOW.sln -PackagesDirectory packages -NonInteractive -Verbosity quiet
+
+      # Build Release x64 (matches publish.bat: /t:Rebuild, Configuration=Release, AnyCPU->x64).
+      # MSBuild and the .NET Framework 4.8 targeting pack are preinstalled on windows-latest.
+      - name: Build (MSBuild)
+        run: msbuild MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m
+
+      - name: Confirm EXE exists
+        run: |
+          if not exist "MeisterNOW\bin\Release\MeisterNOW.exe" (
+            echo "::error::MeisterNOW.exe was not produced"
+            exit /b 1
+          )
+          echo "Built:"
+          dir "MeisterNOW\bin\Release\MeisterNOW.exe"
+
+      - name: Upload MeisterNOW.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeisterNOW.exe
+          path: MeisterNOW/bin/Release/MeisterNOW.exe
+          if-no-files-found: error
+
+      # Optional: also upload the zero-config build log to a plain text artifact for debugging.
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            **/*.log
+            **/bin/Release/*.pdb
+          if-no-files-found: ignore

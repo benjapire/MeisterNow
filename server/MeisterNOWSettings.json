@@ -1,0 +1,27 @@
+{
+  "steamSilentLaunch": false,
+  "steamInput": true,
+  "bingWallpaper": false,
+  "salsaSteam": false,
+  "setUserFta": "I:\\Apps\\MeisterNOW\\SilentApps\\SetUserFTA.exe",
+  "defaultBrowser": "I:\\Apps\\MeisterNOW\\Waterfox\\waterfox.exe",
+  "colorMode": "dark",
+  "windowsMode": "dark",
+  "appsMode": "dark",
+  "transparency": "never",
+  "accentSourceAutomatic": true,
+  "accentColor": "#000000",
+  "taskbarAlignment": "left",
+  "taskbarAutoHide": false,
+  "taskbarBadges": true,
+  "taskbarFlashing": true,
+  "taskbarShareWindows": "all",
+  "taskbarShowDesktopCorner": true,
+  "taskbarCombine": "always",
+  "taskbarSmallerButtons": false,
+  "taskbarFullTransparency": false,
+  "associations": [
+    { "type": "ext", "progId": "NPP.Custom", "application": "I:\\Apps\\MeisterNOW\\Notepad++\\notepad++.exe" },
+    { "type": "ext", "progId": "PZ.Custom", "application": "I:\\Apps\\MeisterNOW\\PeaZip File Explorer Archiver\\PeaZip File Explorer Archiver.exe" }
+  ]
+}

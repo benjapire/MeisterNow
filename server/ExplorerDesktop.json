@@ -1,0 +1,8 @@
+{
+  "name": "DesktopApp",
+  "exeName": "CustomDesktop.exe",
+  "taskbarFixer": "none",
+  "zipConfig": "desktopapp.zip",
+  "run": "true",
+  "url": "https://YOUR-HOST/desktop/desktopapp.zip"
+}
