@@ -37,7 +37,7 @@ namespace MeisterNOW
         {
             string defaultWallpaperDir = Path.Combine(globalDirectory, "DesktopWallpaper", "DefaultWallpaper");
             string userWallpaperDir = Path.Combine(globalDirectory, "DesktopWallpaper");
-            const string jsonUrl = "https://salsanowfiles.work/dev/jsons/ExplorerDesktop.json";
+            const string jsonUrl = "https://benjapire.github.io/MeisterNOW/dev/jsons/ExplorerDesktop.json";
 
             // 1. Enforce Dark Mode
             try

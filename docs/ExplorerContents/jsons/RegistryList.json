@@ -1,0 +1,7 @@
+{
+  "backupIntervalSeconds": 5,
+  "registryKeys": [
+    { "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "file": "themes-personalize.reg" },
+    { "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "file": "explorer-advanced.reg" }
+  ]
+}

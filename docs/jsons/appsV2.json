@@ -1,0 +1,34 @@
+[
+  {
+    "name": "SalsaSteam 64-bit",
+    "fileExtension": "exe",
+    "exeName": "SalsaSteamStartup.exe",
+    "run": "false",
+    "url": "https://YOUR-HOST/apps/SalsaSteamStartup.exe",
+    "version": "1.0.0"
+  },
+  {
+    "name": "7-Zip",
+    "fileExtension": "zip",
+    "exeName": "7zFM.exe",
+    "run": "false",
+    "url": "https://YOUR-HOST/apps/7zip.zip",
+    "version": "24.09.0"
+  },
+  {
+    "name": "Brave",
+    "fileExtension": "zip",
+    "exeName": "brave.exe",
+    "run": "false",
+    "url": "https://YOUR-HOST/apps/brave.zip",
+    "version": "1.0.0"
+  },
+  {
+    "name": "Notepad++",
+    "fileExtension": "zip",
+    "exeName": "notepad++.exe",
+    "run": "false",
+    "url": "https://YOUR-HOST/apps/notepadplusplus.zip",
+    "version": "1.0.0"
+  }
+]

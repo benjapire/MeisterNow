@@ -131,7 +131,7 @@ namespace MeisterNOW
             "GTA5_Enhanced.exe"
         };
 
-        private const string OverlayWhitelistUrl = "https://salsanowfiles.work/jsons/SteamOverlayWhitelist.txt";
+        private const string OverlayWhitelistUrl = "https://benjapire.github.io/MeisterNOW/jsons/SteamOverlayWhitelist.txt";
         private static readonly object WhitelistGate = new object();
         private static string[] OverlayWhitelist = DefaultOverlayWhitelist;
         private static string WhitelistSignature = string.Join("\n", DefaultOverlayWhitelist);

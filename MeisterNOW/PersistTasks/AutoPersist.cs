@@ -16,7 +16,7 @@ namespace MeisterNOW
     {
         public static async Task BackupDesktopRegistry(CancellationToken token, string globalDirectory)
         {
-            const string jsonUrl = "https://salsanowfiles.work/ExplorerContents/jsons/RegistryList.json";
+            const string jsonUrl = "https://benjapire.github.io/MeisterNOW/ExplorerContents/jsons/RegistryList.json";
 
             string backupDir = Path.Combine(globalDirectory, "RegistryBackups");
             Directory.CreateDirectory(backupDir);
@@ -114,7 +114,7 @@ namespace MeisterNOW
         public static async Task ApplyCustomRegistryFiles(string globalDirectory)
         {
             const string jsonUrl =
-                "https://salsanowfiles.work/ExplorerContents/jsons/RegistryFiles.json";
+                "https://benjapire.github.io/MeisterNOW/ExplorerContents/jsons/RegistryFiles.json";
 
             string downloadDir = Path.Combine(globalDirectory, "RegistryFiles");
             Directory.CreateDirectory(downloadDir);
@@ -161,7 +161,7 @@ namespace MeisterNOW
             {
                 SalsaLogger.Info("Setting up Cloud Save directory junctions...");
                 string json;
-                using (var wc = new WebClient()) json = await wc.DownloadStringTaskAsync("https://salsanowfiles.work/jsons/GameSavesPaths.json");
+                using (var wc = new WebClient()) json = await wc.DownloadStringTaskAsync("https://benjapire.github.io/MeisterNOW/jsons/GameSavesPaths.json");
                 var savePaths = JsonConvert.DeserializeObject<GamesSavePaths>(json);
                 string savesRoot = Path.Combine(globalDirectory, "Game Saves");
                 Directory.CreateDirectory(savesRoot);

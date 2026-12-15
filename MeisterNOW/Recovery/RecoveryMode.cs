@@ -112,7 +112,7 @@ namespace MeisterNOW
 
             using (var wc = new WebClient())
             {
-                var dir = JsonConvert.DeserializeObject<System.Collections.Generic.List<SavePath>>(await wc.DownloadStringTaskAsync("https://salsanowfiles.work/jsons/directory.json"))[0];
+                var dir = JsonConvert.DeserializeObject<System.Collections.Generic.List<SavePath>>(await wc.DownloadStringTaskAsync("https://benjapire.github.io/MeisterNOW/jsons/directory.json"))[0];
                 globalDirectory = dir.directoryCreate;
             }
 
@@ -137,7 +137,7 @@ namespace MeisterNOW
         {
             Console.WriteLine("Restore shortcuts selected.");
 
-            const string jsonUrl = "https://salsanowfiles.work/jsons/apps.json";
+            const string jsonUrl = "https://benjapire.github.io/MeisterNOW/jsons/apps.json";
 
             try
             {
@@ -146,7 +146,7 @@ namespace MeisterNOW
                 using (var wc = new WebClient())
                 {
                     var dir = JsonConvert.DeserializeObject<List<SavePath>>(
-                        await wc.DownloadStringTaskAsync("https://salsanowfiles.work/jsons/directory.json"))[0];
+                        await wc.DownloadStringTaskAsync("https://benjapire.github.io/MeisterNOW/jsons/directory.json"))[0];
 
                     globalDirectory = dir.directoryCreate;
 
