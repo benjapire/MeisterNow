@@ -27,9 +27,10 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      # Build Release x64 (matches publish.bat: /t:Rebuild, Configuration=Release, AnyCPU->x64).
+      # Build Release (the sln defines the platform as "Any CPU" with a space; matches publish.bat,
+      # which passes /p:Platform=AnyCPU and lets the project map AnyCPU->x64 in Release).
       - name: Build (MSBuild)
-        run: msbuild MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal /m
+        run: msbuild MeisterNOW.sln /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU" /v:minimal /m
 
       - name: Confirm EXE exists
         run: |
